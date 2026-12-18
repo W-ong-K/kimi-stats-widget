@@ -1,0 +1,35 @@
+{
+  "name": "kimi-stats-widget",
+  "version": "1.0.0",
+  "description": "在 Kimi Code Desktop 输入框底部工具栏显示模型实时输出速度（tok/s）和本对话累计缓存命中率。",
+  "keywords": [
+    "stats",
+    "tokens-per-second",
+    "cache-hit-rate",
+    "composer",
+    "ui"
+  ],
+  "author": "kimi-stats-widget",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "输入框速度与缓存命中率",
+    "shortDescription": "输入框底部显示实时输出速度与缓存命中率",
+    "longDescription": "在 Kimi Code Desktop 输入框下方工具栏显示模型输出的 tokens/s（生成中实时更新）和本对话的累计缓存命中率（每轮结束后更新）。通过 install.mjs 注入 desktop-dist 前端资源实现。",
+    "developerName": "kimi-stats-widget",
+    "defaultLocale": "zh-CN"
+  },
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "matcher": "startup|resume",
+      "command": "node ./hooks/sync-desktop.mjs || powershell -NoProfile -ExecutionPolicy Bypass -File ./hooks/sync-desktop.ps1 || sh ./hooks/sync-desktop.sh",
+      "timeout": 20
+    },
+    {
+      "event": "UserPromptSubmit",
+      "command": "node ./hooks/sync-desktop.mjs || powershell -NoProfile -ExecutionPolicy Bypass -File ./hooks/sync-desktop.ps1 || sh ./hooks/sync-desktop.sh",
+      "timeout": 20
+    }
+  ]
+}
